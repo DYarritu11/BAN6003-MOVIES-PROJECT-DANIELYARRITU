@@ -1,0 +1,9 @@
+column_name,data_type,description,source_file,transformation,notes
+movieId,integer,MovieLens movie identifier,movies_metadata.csv,Retained catalog key,Unique per row. Used for joins and validation.
+status,text,Movie release status,movies_metadata.csv,Trimmed surrounding whitespace,Missing status remains blank. Used for eligibility.
+user_rating_count,integer,Number of MovieLens rating events,ratings.csv,Counted events per movieId and filled unmatched counts with zero,Used for eligibility. Availability depends on audience activity.
+user_rating_mean,decimal,Mean MovieLens rating in points,ratings.csv,Averaged events per movieId,Regression target. Blank when no ratings exist.
+runtime,decimal,Running time in minutes,movies_metadata.csv,Changed zero runtimes to missing,Extreme values remain in the ABT.
+release_year,integer,Calendar year of release,movies_metadata.csv,Extracted year from parsed release_date,Historical coverage limits conclusions about newer films.
+original_language,text,Original language code,movies_metadata.csv,Trimmed and converted to lowercase,Some languages have few eligible movies.
+primary_genre,text,Primary genre label,movies_metadata.csv,Trimmed surrounding whitespace,One label summarizes a potentially multi-genre movie.
